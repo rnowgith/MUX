@@ -1,1 +1,21 @@
+Moduł MUX:
+Sumuje iloczyny wejść z kolejnych cykli zegara.
+Na wyjście OUT wyprowadzane jest 8 najstarszych bitów akumulatora.
+Podczas zbocza zegara przekazuje wartości z wejść na wyjścia.
+N jest liczbą przewidywanych mnożeń.
 
+Moduł MUXN:
+Generuje siatkę NxN modułów MUX służącą do mnożenia macierzy kwadratowych NxN.
+Na kolejne wejścia wartości należy zacząć podawać z odstępem 1 zbocza zegara.
+Na wyjściu pojawia się stabilny wynik po 3N-2 zboczach zegara od podania pierwszej wartości.
+
+MUX1x1_tb: 
+Test pojedynczej komórki dla wszystkich 65 536 kombinacji par wejściowych.
+
+MUX2x2_tb:
+Test ręcznie połączonej matrycy 2x2 dla określonej ilości par macierzy losowych.
+
+MUXNxN_tb:
+Uniwersalny testbench dla macierzy o dowolnym rozmiarze N, 
+automatycznie generujący opóźnienia wejściowe wymagane przez tablicę, 
+wykonujący obliczenia w czasie 3N-2 taktów zegara i porównujący wszystkie wyjścia sprzętowe z modelem referencyjnym TESTSUM.
